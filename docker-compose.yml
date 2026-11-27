@@ -38,8 +38,10 @@ services:
       RELAY_PORT: "9999"
       RECEIVER_URL: http://receiver:9001
       SEND_TIMEOUT_SEC: "0.5"
+      # 按量计费：额度在每次上传时用 ?quota_bytes=N 申报（缺省不限额），
+      # 运行中通过 POST /tiles/{id}/topup 按传输 ID 补额，无需在此预设。
     ports:
-      - "8000:8000"                    # 图块传输 API
+      - "8000:8000"                    # 图块传输 API（含额度申报/补额/状态查询）
     depends_on:
       - relay
       - receiver
